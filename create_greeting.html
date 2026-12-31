@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your New Year Greeting</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 35px 20px;
+            font-family: Arial, sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #10091f, #30204e);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            color: #f4ce72;
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #d5c9e9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .form-box,
+        .preview-container {
+            padding: 30px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(244,206,114,0.5);
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .form-box h2,
+        .preview-container h2 {
+            color: #f4ce72;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #eee4ff;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #65547f;
+            border-radius: 8px;
+            outline: none;
+            background: #211635;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #f4ce72;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .hint {
+            color: #bcb0d0;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #f4ce72, #d99c38);
+            color: #211635;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px #d99c3850;
+        }
+
+        .error {
+            background: #692b42;
+            color: #ffe0e0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* LIVE PREVIEW */
+
+        .preview-box {
+            padding: 30px 20px;
+            min-height: 350px;
+            border: 2px solid #f4ce72;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #211300, #704b0b);
+            color: white;
+            text-align: center;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-wrap: anywhere;
+        }
+
+        .preview-box h3 {
+            margin: 20px 0;
+            font-size: 21px;
+        }
+
+        .preview-box h2 {
+            color: #ffe5a0;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .preview-envelope {
+            font-size: 65px;
+            margin: 15px 0;
+        }
+
+        #previewMessage {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            margin: 15px 0;
+            color: #fff5df;
+        }
+
+        #previewSender {
+            color: #ffe5a0;
+        }
+
+        .preview-box.blue {
+            background: linear-gradient(135deg, #071b36, #145b91);
+            border-color: #75caff;
+        }
+
+        .preview-box.pink {
+            background: linear-gradient(135deg, #430c2c, #a33b70);
+            border-color: #ff9acb;
+        }
+
+        .preview-box.purple {
+            background: linear-gradient(135deg, #1b0b3b, #663ca3);
+            border-color: #c7a1ff;
+        }
+
+        .preview-box.gold {
+            background: linear-gradient(135deg, #211300, #704b0b);
+            border-color: #f4ce72;
+        }
+
+        .preview-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #bcb0d0;
+        }
+
+        @media(max-width: 800px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-box,
+            .preview-container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="heading">
+        <h1>🎉 Create Your New Year Greeting 🎉</h1>
+        <p>Make a special surprise for someone you love!</p>
+    </div>
+
+    <div class="content">
+<!-- NEW YEAR SPIN WHEEL -->
+<section class="section spin-section" id="spin-wheel">
+    <p class="eyebrow">✦ A LITTLE NEW YEAR MAGIC ✦</p>
+    <h2>New Year Spin Wheel</h2>
+    <p class="section-description">
+        Give the wheel a spin and discover your New Year wish! ✨
+    </p>
+
+    <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <div class="spin-wheel" id="spinWheel"
+             role="img" aria-label="Eight-section New Year wish wheel"></div>
+        <div class="wheel-center" aria-hidden="true">2027</div>
+    </div>
+
+    <button type="button" class="gold-btn spin-button" id="spinButton">
+        Spin the Wheel 🎡
+    </button>
+
+    <p class="wheel-result" id="spinResult" aria-live="polite">
+        Your New Year wish is waiting!
+    </p>
+</section>
+        <!-- GREETING FORM -->
+
+        <div class="form-box">
+
+            <h2>✨ Greeting Details</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                        <div class="error">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('create_greeting') }}"
+                  onsubmit="return validateGreeting()">
+
+                <div class="form-group">
+                    <label for="sender">Your Name</label>
+
+                    <input
+                        type="text"
+                        id="sender"
+                        name="sender"
+                        placeholder="Enter your name"
+                        maxlength="60"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="receiver">Receiver Name</label>
+
+                    <input
+                        type="text"
+                        id="receiver"
+                        name="receiver"
+                        placeholder="Enter your friend's name"
+                        maxlength="60"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Special Message</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your New Year wishes here..."
+                        maxlength="2000"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="theme">Choose Your Theme</label>
+
+                    <select id="theme" name="theme" required>
+                        <option value="gold">Royal Gold ✨</option>
+                        <option value="blue">Ocean Blue 💙</option>
+                        <option value="pink">Lovely Pink 🌸</option>
+                        <option value="purple">Dreamy Purple 💜</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create a Secret Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        maxlength="128"
+                        required>
+
+                    <p class="hint">
+                        Share this password separately with your receiver.
+                    </p>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    Generate Greeting 🎁
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- LIVE PREVIEW -->
+
+        <div class="preview-container">
+
+            <h2>👀 Live Preview</h2>
+
+            <div class="preview-box gold" id="previewBox">
+
+                <h2>🎉 Happy New Year 2027 🎉</h2>
+
+                <h3>
+                    Dear <span id="previewReceiver">Your Friend</span> ❤️
+                </h3>
+
+                <div class="preview-envelope">💌</div>
+
+                <p id="previewMessage">
+                    Your special New Year message will appear here...
+                </p>
+
+                <h4>
+                    With love,
+                    <span id="previewSender">Your Name</span> ❤️
+                </h4>
+
+            </div>
+
+            <p class="preview-note">
+                Your greeting preview updates automatically as you type.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function updatePreview() {
+
+        const sender =
+            document.getElementById("sender").value;
+
+        const receiver =
+            document.getElementById("receiver").value;
+
+        const message =
+            document.getElementById("message").value;
+
+        const theme =
+            document.getElementById("theme").value;
+
+        document.getElementById("previewSender").textContent =
+            sender || "Your Name";
+
+        document.getElementById("previewReceiver").textContent =
+            receiver || "Your Friend";
+
+        document.getElementById("previewMessage").textContent =
+            message || "Your special New Year message will appear here...";
+
+        const preview =
+            document.getElementById("previewBox");
+
+        preview.className = "preview-box " + theme;
+    }
+
+
+    ["sender", "receiver", "message", "theme"].forEach(id => {
+
+        document.getElementById(id).addEventListener(
+            "input",
+            updatePreview
+        );
+
+        document.getElementById(id).addEventListener(
+            "change",
+            updatePreview
+        );
+
+    });
+
+
+    function validateGreeting() {
+
+        const password =
+            document.getElementById("password").value;
+
+        if (password.length < 8) {
+            alert("Password must contain at least 8 characters!");
+            return false;
+        }
+
+        return true;
+    }
+
+
+    updatePreview();
+
+</script>
+
+</body>
+</html>

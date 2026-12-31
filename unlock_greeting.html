@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Your Greeting | 2027</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        body.gold {
+            background: linear-gradient(135deg, #100b02, #65430a, #171006);
+        }
+
+        body.blue {
+            background: linear-gradient(135deg, #061329, #10558b, #07172c);
+        }
+
+        body.pink {
+            background: linear-gradient(135deg, #29091d, #a33b70, #310d28);
+        }
+
+        body.purple {
+            background: linear-gradient(135deg, #14082d, #663ca3, #1a0b38);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 460px;
+            padding: 42px 30px;
+            border: 1px solid #f4ce72;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px #0007;
+            animation: appear 0.9s ease;
+        }
+
+        body.gold .card { border-color: #f4ce72; }
+        body.blue .card { border-color: #75caff; }
+        body.pink .card { border-color: #ff9acb; }
+        body.purple .card { border-color: #c7a1ff; }
+
+        .tag {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #ffe5a0;
+        }
+
+        .gift {
+            font-size: 75px;
+            margin: 20px 0;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 29px;
+            color: #ffe5a0;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #ffffffd6;
+        }
+
+        .password-label {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            margin: 20px 0 8px;
+            color: #ffe5a0;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ffffff55;
+            border-radius: 10px;
+            background: #ffffff12;
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #ffffff90;
+        }
+
+        input:focus {
+            border-color: #ffe5a0;
+            box-shadow: 0 0 12px #f4ce7240;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffe5a0, #d4af37);
+            color: #211635;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #f4ce7270;
+        }
+
+        .error {
+            color: #ffb3b3;
+            background: #ff000020;
+            border: 1px solid #ff999955;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #ffffff90;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .card {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="{{ greeting['theme'] }}">
+
+    <main class="card">
+
+        <div class="tag">NEW YEAR 2027</div>
+
+        <div class="gift">🎁</div>
+
+        <h1>A Special Greeting!</h1>
+
+        <h2>Hello, {{ greeting["receiver_name"] }} ✨</h2>
+
+        <p>
+            {{ greeting["sender_name"] }} has created a special
+            New Year surprise just for you!
+        </p>
+
+        <p>Enter your secret password to reveal your greeting.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label class="password-label" for="password">
+                YOUR SECRET PASSWORD
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">
+                Unlock Your Greeting 🔓
+            </button>
+
+        </form>
+
+        <div class="footer">
+            A LITTLE SURPRISE, MADE WITH LOVE
+        </div>
+
+    </main>
+
+</body>
+</html>

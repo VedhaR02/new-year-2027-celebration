@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Year 2027 | Golden Celebration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <canvas id="celebrationCanvas"></canvas>
+    <div class="particles" id="particles"></div>
+    <canvas id="fireworks"></canvas>
+
+    <!-- NAVIGATION -->
+    <header>
+        <a href="#home" class="logo">NY<span>27</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#countdown">Countdown</a>
+            <a href="#letter">Surprise</a>
+            <a href="#memories">Memories</a>
+            <a href="#spin-wheel">Spin Wheel</a>
+            <a href="#create">Create Wish</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <p class="eyebrow">✦ A NEW BEGINNING ✦</p>
+        <h1>Happy New Year</h1>
+        <div class="year">2027</div>
+        <p class="subtitle">
+            A fresh start. A new journey.
+            Endless possibilities.
+        </p>
+        <a href="#countdown" class="gold-btn">Explore the Celebration ✨</a>
+        <div class="scroll-text">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="section countdown-section" id="countdown">
+        <p class="eyebrow">✦ THE BIG MOMENT ✦</p>
+        <h2>Countdown to 2027</h2>
+        <p class="section-description">
+            Every second brings us closer to a new beginning.
+        </p>
+
+        <div class="countdown-container">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>Days</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Hours</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+        </div>
+
+        <p id="countdownMessage">
+            The celebration is getting closer! ✨
+        </p>
+    </section>
+
+    <!-- SECRET LETTER -->
+    <section class="section letter-section" id="letter">
+        <p class="eyebrow">✦ A LITTLE SURPRISE ✦</p>
+        <h2>A Special Message For You</h2>
+        <p class="section-description">
+            There is a little happiness waiting for you.
+        </p>
+
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+
+            <div class="letter-paper">
+                <h3>
+                    {% if greeting %}
+                        Dear {{ greeting["receiver_name"] }} ❤️
+                    {% else %}
+                        Dear You ❤️
+                    {% endif %}
+                </h3>
+
+                <p style="white-space: pre-line;">{% if greeting %}{{ greeting["message"] }}
+
+With love,
+{{ greeting["sender_name"] }} ❤️{% else %}May this new year bring you
+beautiful opportunities,
+unforgettable memories,
+endless happiness and success.
+
+Never stop dreaming.
+Your best chapters are yet to come!
+
+With love,
+Happy New Year 2027 ✨{% endif %}</p>
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+        </div>
+
+        <button class="gold-btn" id="letterBtn">
+            Open Your Secret Letter 💌
+        </button>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="section memories-section" id="memories">
+        <p class="eyebrow">✦ LOOKING BACK ✦</p>
+        <h2>Memories of 2026</h2>
+        <p class="section-description">
+            Every ending carries beautiful memories.
+            Every beginning brings new hope.
+        </p>
+
+        <div class="gallery">
+            <div class="memory-card">
+                <div class="memory-icon">🌟</div>
+                <h3>Beautiful Moments</h3>
+                <p>Celebrate every little happiness.</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-icon">🌍</div>
+                <h3>New Adventures</h3>
+                <p>Remember the places and journeys.</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-icon">❤️</div>
+                <h3>Precious Connections</h3>
+                <p>Cherish the people who made it special.</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-icon">🏆</div>
+                <h3>Little Achievements</h3>
+                <p>Be proud of how far you have come.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPIN WHEEL -->
+    <section class="section spin-section" id="spin-wheel">
+        <p class="eyebrow">✦ A LITTLE NEW YEAR FUN ✦</p>
+        <h2>Spin the Wheel 🎡</h2>
+        <p class="section-description">
+            Give it a spin and discover your New Year wish!
+        </p>
+
+        <div class="spin-wheel-container">
+            <div class="wheel-pointer">▼</div>
+
+            <div class="spin-wheel" id="spinWheel">
+                <div class="wheel-center">2027</div>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="gold-btn spin-button"
+            id="spinButton">
+            Spin the Wheel 🎡
+        </button>
+
+        <p class="wheel-result" id="spinResult">
+            Your special wish is waiting! ✨
+        </p>
+
+        <button
+            type="button"
+            class="style-btn"
+            id="spinAgainBtn"
+            hidden>
+            Spin Again ↻
+        </button>
+    </section>
+
+    <!-- CREATE GREETING -->
+    <section class="section create-section" id="create">
+        <p class="eyebrow">✦ SHARE THE HAPPINESS ✦</p>
+        <h2>Create Your Own Wish</h2>
+        <p class="section-description">
+            Make a special New Year greeting for someone you love.
+        </p>
+
+        <div class="wish-form">
+
+            {% if error %}
+                <p style="color: #ff7777;">{{ error }}</p>
+            {% endif %}
+
+            {% if share_url %}
+
+                {% set receiver_name = request.form.get('receiver', 'there') %}
+                {% set sender_name = request.form.get('sender', 'Vedha') %}
+
+                <div class="success-container">
+                    <div class="success-animation">
+                        <div class="success-circle">
+                            <span>✓</span>
+                        </div>
+                        <div class="success-sparkle sparkle-one">✦</div>
+                        <div class="success-sparkle sparkle-two">✧</div>
+                        <div class="success-sparkle sparkle-three">✦</div>
+                    </div>
+
+                    <h2 class="success-title">
+                        Greeting Created Successfully!
+                    </h2>
+
+                    <p class="success-description">
+                        Your beautiful New Year greeting is ready to share! ❤️
+                    </p>
+
+                    <div class="success-link-area">
+                        <label>Your Personal Greeting Link</label>
+
+                        <input
+                            type="text"
+                            id="createdGreetingLink"
+                            value="{{ share_url }}"
+                            readonly
+                        >
+
+                        <button
+                            type="button"
+                            class="gold-btn"
+                            onclick="copyGreetingLink()">
+                            📋 Copy Greeting Link
+                        </button>
+
+                        <a
+                            href="https://wa.me/?text={{ ('🎉✨ A Special New Year Surprise for You, ' ~ receiver_name ~ '! ✨🎉\n\nHey ' ~ receiver_name ~ '! ❤️\n\nI have created a little surprise especially for you! 💌\n\nOpen your special greeting here 👇\n\n🔗 ' ~ share_url ~ '\n\n🌟 Wishing you a wonderful, joyful and successful New Year 2027!\n\nWith love,\n❤️ ' ~ sender_name)|urlencode }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="gold-btn">
+                            Share on WhatsApp 💬
+                        </a>
+                    </div>
+
+                    <p class="success-footer">
+                        Made with ❤️ by Vedha
+                    </p>
+                </div>
+
+            {% else %}
+
+                <form
+                    action="{{ url_for('create_greeting') }}"
+                    method="POST">
+
+                    <input
+                        type="text"
+                        name="sender"
+                        placeholder="Enter your name"
+                        maxlength="60"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="receiver"
+                        placeholder="Enter receiver's name"
+                        maxlength="60"
+                        required
+                    >
+
+                    <!-- GREETING STYLE SUGGESTIONS -->
+                    <div class="suggestion-area">
+                        <label class="suggestion-heading">
+                            Choose Your Greeting Style ✨
+                        </label>
+
+                        <p class="suggestion-description">
+                            Select a style to see message suggestions.
+                        </p>
+
+                        <div class="message-styles">
+                            <button type="button" class="style-btn" data-style="heartfelt">
+                                ❤️ Heartfelt
+                            </button>
+                            <button type="button" class="style-btn" data-style="friendship">
+                                🥳 Friendship
+                            </button>
+                            <button type="button" class="style-btn" data-style="family">
+                                💛 Family
+                            </button>
+                            <button type="button" class="style-btn" data-style="motivational">
+                                ✨ Motivational
+                            </button>
+                            <button type="button" class="style-btn" data-style="short">
+                                🎉 Short & Sweet
+                            </button>
+                        </div>
+
+                        <div
+                            id="messageSuggestions"
+                            class="message-suggestions"
+                            aria-live="polite">
+                            <p>
+                                Select a greeting style to see message suggestions.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="clearMessage"
+                            class="style-btn">
+                            ✖ Clear Message
+                        </button>
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <label for="greetingMessage">
+                        Your New Year Message
+                    </label>
+
+                    <textarea
+                        id="greetingMessage"
+                        name="message"
+                        placeholder="Choose a suggestion above or write your own message..."
+                        maxlength="2000"
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="gold-btn">
+                        Create My Greeting ✨
+                    </button>
+
+                    <p class="section-description">
+                        Create your personalized greeting and share the link.
+                    </p>
+                </form>
+
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- FINAL CELEBRATION -->
+    <section class="final-section">
+        <p class="eyebrow">✦ A NEW CHAPTER BEGINS ✦</p>
+        <h2>Cheers to 2027!</h2>
+        <p>
+            May your year sparkle with happiness,
+            success, love and endless possibilities.
+        </p>
+        <button class="gold-btn" id="celebrateBtn">
+            Celebrate 2027 🎆
+        </button>
+    </section>
+
+    <footer>
+        <div class="footer-logo">NY<span>27</span></div>
+        <p>Made with ❤️ by Vedha</p>
+        <p class="copyright">
+            © 2027 Golden Celebration. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- COPY GREETING LINK -->
+    <script>
+        function copyGreetingLink() {
+            const link = document.getElementById("createdGreetingLink");
+            if (!link) return;
+
+            navigator.clipboard.writeText(link.value)
+                .then(() => {
+                    alert("Greeting link copied successfully!");
+                })
+                .catch(() => {
+                    link.select();
+                    document.execCommand("copy");
+                    alert("Greeting link copied!");
+                });
+        }
+    </script>
+
+    <!-- GREETING SUGGESTIONS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const greetingMessages = {
+            heartfelt: [
+                "May this New Year fill your life with endless happiness, love and beautiful memories. Wishing you a wonderful 2027! ❤️",
+                "You are a special part of my life. May 2027 bring you everything your heart wishes for. Happy New Year! 💖",
+                "May every day of this year bring you peace, hope and countless reasons to smile. Have a beautiful New Year! ✨"
+            ],
+
+            friendship: [
+                "Another year, another chapter of our friendship! Let's make more unforgettable memories together. Happy New Year! 🥳",
+                "Thank you for being an amazing friend. May our friendship grow stronger in 2027. Happy New Year! ❤️",
+                "New year, same crazy friendship! Wishing you laughter, fun and happiness throughout 2027! 🎉"
+            ],
+
+            family: [
+                "Wishing our family a year filled with love, good health, peace and togetherness. Happy New Year 2027! 💛",
+                "Family makes every moment special. May our home always be filled with happiness and blessings. Happy New Year! 🏡",
+                "May this New Year bring our family beautiful memories, endless smiles and countless blessings. ❤️"
+            ],
+
+            motivational: [
+                "A new year means new opportunities. Believe in yourself, follow your dreams and make 2027 amazing! ✨",
+                "Don't be afraid to start again. Every new day is another chance to achieve something wonderful. Happy New Year! 🌟",
+                "Dream big, work hard and never give up. Your journey to success begins with one step. Welcome 2027! 🚀"
+            ],
+
+            short: [
+                "New year, new hopes, new beginnings! Happy 2027! 🎉",
+                "Wishing you 365 days of happiness and success! ✨",
+                "Keep smiling, keep shining and enjoy every moment. Happy New Year! ❤️"
+            ]
+        };
+
+        const styleButtons = document.querySelectorAll(".style-btn[data-style]");
+        const container = document.getElementById("messageSuggestions");
+        const textarea = document.getElementById("greetingMessage");
+        const clearButton = document.getElementById("clearMessage");
+
+        styleButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                const messages = greetingMessages[this.dataset.style];
+                if (!messages || !container || !textarea) return;
+
+                styleButtons.forEach(btn => btn.classList.remove("active"));
+                this.classList.add("active");
+                container.innerHTML = "";
+
+                const heading = document.createElement("p");
+                heading.textContent = "Choose your favourite message:";
+                container.appendChild(heading);
+
+                messages.forEach((message, index) => {
+                    const suggestion = document.createElement("button");
+                    suggestion.type = "button";
+                    suggestion.className = "suggestion-btn";
+                    suggestion.textContent = `${index + 1}. ${message}`;
+
+                    suggestion.addEventListener("click", function () {
+                        textarea.value = message;
+
+                        document.querySelectorAll(".suggestion-btn")
+                            .forEach(btn => btn.classList.remove("selected"));
+
+                        this.classList.add("selected");
+                        textarea.focus();
+                    });
+
+                    container.appendChild(suggestion);
+                });
+            });
+        });
+
+        if (clearButton && textarea) {
+            clearButton.addEventListener("click", function () {
+                textarea.value = "";
+
+                document.querySelectorAll(".suggestion-btn")
+                    .forEach(btn => btn.classList.remove("selected"));
+
+                textarea.focus();
+            });
+        }
+
+        // After submitting, return to the same Create Greeting section.
+        const greetingForm = document.querySelector(".wish-form form");
+
+        if (greetingForm) {
+            greetingForm.addEventListener("submit", function () {
+                sessionStorage.setItem("returnToCreate", "true");
+            });
+        }
+
+        if (sessionStorage.getItem("returnToCreate") === "true") {
+            sessionStorage.removeItem("returnToCreate");
+
+            const createSection = document.getElementById("create");
+            if (createSection) {
+                setTimeout(function () {
+                    createSection.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }, 200);
+            }
+        }
+
+        // Celebrate when the success message is displayed.
+        const successContainer = document.querySelector(".success-container");
+
+        if (successContainer && window.startConfettiCelebration) {
+            window.startConfettiCelebration();
+        }
+    });
+    </script>
+
+    <!-- THANK YOU SECTION -->
+    <section class="thank-you-section" id="thankYou">
+        <p class="eyebrow">✦ BEFORE YOU GO ✦</p>
+        <h2>Thank You for Celebrating With Us!</h2>
+        <p>
+            May your 2027 be filled with beautiful moments,
+            endless happiness and wonderful memories.
+        </p>
+        <h3>Keep Smiling. Keep Shining. ✨</h3>
+        <button class="gold-btn" id="grandCelebrationBtn">
+            Celebrate One More Time 🎆
+        </button>
+    </section>
+
+    <!-- ORIGINAL CELEBRATION MUSIC -->
+    <div class="music-player" aria-label="Celebration music player">
+        <span class="music-note" aria-hidden="true">♫</span>
+        <div class="music-info">
+            <strong>Golden Celebration</strong>
+            <small>Original celebration tune</small>
+        </div>
+        <button id="musicToggle" type="button" aria-pressed="false">▶ Play Music</button>
+    </div>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button
+        id="backToTop"
+        class="back-to-top"
+        aria-label="Back to top"
+        title="Back to top">
+        ↑
+    </button>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+

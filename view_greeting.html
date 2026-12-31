@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        body.gold {
+            background: linear-gradient(135deg, #100b02, #65430a, #171006);
+        }
+
+        body.blue {
+            background: linear-gradient(135deg, #061329, #10558b, #07172c);
+        }
+
+        body.pink {
+            background: linear-gradient(135deg, #29091d, #a33b70, #310d28);
+        }
+
+        body.purple {
+            background: linear-gradient(135deg, #14082d, #663ca3, #1a0b38);
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+                radial-gradient(2px 2px at 70% 20%, white 90%, transparent),
+                radial-gradient(2px 2px at 40% 80%, white 90%, transparent),
+                radial-gradient(2px 2px at 90% 70%, white 90%, transparent);
+            background-size: 180px 180px;
+            opacity: 0.4;
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+            padding: 45px 30px;
+            border: 1px solid #ffffff55;
+            border-radius: 28px;
+            background: rgba(255,255,255,0.10);
+            box-shadow: 0 20px 70px #0007;
+            backdrop-filter: blur(15px);
+            animation: appear 1s ease;
+        }
+
+        body.gold .card { border-color: #f4ce72; }
+        body.blue .card { border-color: #75caff; }
+        body.pink .card { border-color: #ff9acb; }
+        body.purple .card { border-color: #c7a1ff; }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid #ffffff55;
+            border-radius: 30px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 48px);
+            color: #ffe5a0;
+            line-height: 1.3;
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .year {
+            font-size: clamp(65px, 15vw, 110px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 5px 0 15px;
+            color: #ffe5a0;
+            text-shadow: 0 0 30px #f4ce7270;
+        }
+
+        .subtitle {
+            color: #ffffffcf;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .envelope {
+            font-size: 85px;
+            margin: 25px 0;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        button {
+            padding: 15px 28px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffe5a0, #d4af37);
+            color: #211635;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #f4ce7270;
+        }
+
+        .letter {
+            display: none;
+            margin-top: 30px;
+            padding: 28px 22px;
+            background: #ffffff18;
+            border: 1px solid #ffffff40;
+            border-radius: 20px;
+            animation: reveal 1s ease;
+        }
+
+        .message {
+            white-space: pre-wrap;
+            line-height: 2;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+            color: #fff4d9;
+            margin: 20px 0;
+        }
+
+        .sender {
+            color: #ffe5a0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #ffffff9c;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 13px;
+            pointer-events: none;
+            z-index: 10;
+            animation: fall 3s linear forwards;
+        }
+
+        .firework {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-13px); }
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes explode {
+            from {
+                transform: scale(0);
+                opacity: 1;
+                box-shadow: 0 0 0 0 currentColor;
+            }
+            to {
+                transform: scale(1);
+                opacity: 0;
+                box-shadow:
+                    0 -65px currentColor,
+                    45px -45px currentColor,
+                    65px 0 currentColor,
+                    45px 45px currentColor,
+                    0 65px currentColor,
+                    -45px 45px currentColor,
+                    -65px 0 currentColor,
+                    -45px -45px currentColor;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .card { padding: 30px 18px; }
+            .message { font-size: 15px; }
+        }
+    </style>
+</head>
+
+<body class="{{ greeting['theme'] }}">
+
+    <div class="stars"></div>
+
+    <main class="card">
+
+        <div class="tag">A SPECIAL GREETING FOR YOU</div>
+
+        <h1>Happy New Year</h1>
+
+        <div class="year">2027</div>
+
+        <h2>Dear {{ greeting["receiver_name"] }} ✨</h2>
+
+        <p class="subtitle">
+            Someone has created a special little surprise just for you!
+        </p>
+
+        <div class="envelope">💌</div>
+
+        <button id="openButton" onclick="openLetter()">
+            Open Your Secret Letter ✨
+        </button>
+
+        <section class="letter" id="letter">
+
+            <h2>A Special Message For You 💖</h2>
+
+            <div class="message">{{ greeting["message"] }}</div>
+
+            <p>With warm wishes,</p>
+
+            <div class="sender">
+                {{ greeting["sender_name"] }} ❤️
+            </div>
+
+            <div class="footer">
+                MADE WITH LOVE · NEW YEAR 2027
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function openLetter() {
+            const letter = document.getElementById("letter");
+            const button = document.getElementById("openButton");
+
+            letter.style.display = "block";
+            button.style.display = "none";
+
+            createConfetti();
+            createFireworks();
+
+            setTimeout(() => {
+                letter.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }, 200);
+        }
+
+        function createConfetti() {
+            const colors = [
+                "#ffcc55", "#ff69b4", "#65d6ff",
+                "#a78bfa", "#ffffff"
+            ];
+
+            for (let i = 0; i < 80; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 2 + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 5500);
+            }
+        }
+
+        function createFireworks() {
+            const colors = [
+                "#ffcc55", "#ff69b4", "#65d6ff", "#ffffff"
+            ];
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement("div");
+                    firework.className = "firework";
+
+                    firework.style.left =
+                        (15 + Math.random() * 70) + "vw";
+
+                    firework.style.top =
+                        (15 + Math.random() * 55) + "vh";
+
+                    firework.style.color =
+                        colors[Math.floor(Math.random() * colors.length)];
+
+                    document.body.appendChild(firework);
+
+                    setTimeout(() => firework.remove(), 1200);
+                }, i * 400);
+            }
+        }
+    </script>
+
+</body>
+</html>

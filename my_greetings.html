@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Greetings | New Year 2027</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 35px 18px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #100b02, #30200b, #100b02);
+        }
+
+        .header {
+            text-align: center;
+            margin: 20px auto 40px;
+        }
+
+        .tag {
+            color: #f4ce72;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            color: #ffe5a0;
+            font-size: clamp(27px, 5vw, 40px);
+            margin: 12px 0;
+        }
+
+        .header p {
+            color: #ffffffa8;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .greeting {
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e7bd61;
+            border-radius: 18px;
+            background: #ffffff0d;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 35px #0004;
+            transition: 0.3s;
+        }
+
+        .greeting:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px #d4af3720;
+        }
+
+        .greeting.gold { border-color: #e7bd61; }
+        .greeting.blue { border-color: #62b9ff; }
+        .greeting.pink { border-color: #ff91c8; }
+        .greeting.purple { border-color: #bd9aff; }
+
+        .greeting h2 {
+            color: #ffe5a0;
+            font-size: 21px;
+            margin-top: 0;
+        }
+
+        .details {
+            color: #ffffffc9;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .theme {
+            display: inline-block;
+            padding: 5px 12px;
+            margin-top: 5px;
+            border: 1px solid #ffffff40;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ffe5a0, #d4af37);
+            color: #211635;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        a:hover, button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px #d4af3750;
+        }
+
+        .empty {
+            padding: 55px 20px;
+            text-align: center;
+            border: 1px dashed #d4af3780;
+            border-radius: 20px;
+            background: #ffffff0a;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+        }
+
+        .empty h2 {
+            color: #ffe5a0;
+        }
+
+        .empty p {
+            color: #ffffffa8;
+            font-size: 13px;
+        }
+
+        .home-link {
+            display: block;
+            width: fit-content;
+            margin: 35px auto;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #ffffff70;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        @media(max-width: 500px) {
+            .greeting {
+                padding: 20px 16px;
+            }
+
+            .actions a, .actions button {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="tag">YOUR PERSONAL GREETING COLLECTION</div>
+        <h1>🎁 My Created Greetings</h1>
+        <p>All your special New Year 2027 wishes in one place.</p>
+    </header>
+
+    <main class="container">
+
+        {% if greetings %}
+
+            {% for item in greetings %}
+
+                <article class="greeting {{ item['theme'] }}">
+
+                    <h2>💌 To: {{ item["receiver_name"] }}</h2>
+
+                    <div class="details">
+                        <div>From: {{ item["sender_name"] }}</div>
+                        <div>Theme:
+                            <span class="theme">
+                                {{ item["theme"]|title }}
+                            </span>
+                        </div>
+                        <div>Created: {{ item["created_at"] }}</div>
+                    </div>
+
+                    <div class="actions">
+
+                        <a href="{{ url_for('view_greeting', share_id=item['share_id']) }}">
+                            Open Greeting
+                        </a>
+
+                        <button type="button"
+                            onclick="copyLink(this)"
+                            data-link="{{ url_for('view_greeting', share_id=item['share_id'], _external=True) }}">
+                            Copy Link
+                        </button>
+
+                        <button type="button"
+                            onclick="shareWhatsApp(this)"
+                            data-receiver="{{ item['receiver_name'] }}"
+                            data-link="{{ url_for('view_greeting', share_id=item['share_id'], _external=True) }}">
+                            WhatsApp Share
+                        </button>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <section class="empty">
+                <div class="empty-icon">🎁</div>
+                <h2>No Greetings Yet!</h2>
+                <p>Your created greetings will appear here.</p>
+                <p>Start creating your first New Year surprise!</p>
+            </section>
+
+        {% endif %}
+
+        <a class="home-link" href="{{ url_for('home') }}#create">
+            + Create New Greeting
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        MADE WITH LOVE · NEW YEAR 2027
+    </footer>
+
+    <script>
+        async function copyLink(button) {
+            const link = button.dataset.link;
+
+            try {
+                await navigator.clipboard.writeText(link);
+                button.textContent = "Copied Successfully ✓";
+
+                setTimeout(() => {
+                    button.textContent = "Copy Link";
+                }, 2000);
+
+            } catch (error) {
+                window.prompt("Copy your greeting link:", link);
+            }
+        }
+
+        function shareWhatsApp(button) {
+            const receiver = button.dataset.receiver;
+            const link = button.dataset.link;
+
+            const message =
+                `Hi ${receiver}! 🎉 I created a special New Year 2027 greeting for you. Open it here: ${link}`;
+
+            const whatsappURL =
+                "https://wa.me/?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+        }
+    </script>
+
+</body>
+</html>
